@@ -1,0 +1,23 @@
+<div class="container">
+  <div class="card mb-3 w-50 mx-auto" style="max-width: 50%;">
+    <div class="card-header">
+      <h2>Guardar Rol</h2>
+    </div>
+    <div class="card-body">
+      <th>Ingresa los datos del nuevo rol</th>
+      <form>
+        <div class="form-group">
+          <label for="idDepartamento">ID roles</label>
+          <input type="number" name="idDepartamento" class="form-control" [(ngModel)]="rol.idRol" required>
+        </div>
+        <div class="form-group">
+          <label for="nombre">Privilegio</label>
+          <input type="text" name="nombre" class="form-control" [(ngModel)]="rol.privilegio" required>
+        </div>
+        <div style="text-align: center;">
+          <button class="btn btn-success" (click)="guardar()">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

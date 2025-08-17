@@ -1,0 +1,111 @@
+<div class="container">
+  <div class="card">
+    <div class="card-header">
+      <h3>Agregar Usuarios</h3>
+    </div>
+    <div class="card-body">
+      <form (ngSubmit)="guardar()">
+        <div class="form-group">
+          <label for="idEmpleados">ID Empleado:</label>
+          <input
+            type="number"
+            id="idEmpleados"
+            [(ngModel)]="usuarios.idUsurios"
+            name="idEmpleados"
+            class="form-control"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="nombre">Nombre:</label>
+          <input
+            type="text"
+            id="nombre"
+            [(ngModel)]="usuarios.nombre"
+            name="nombre"
+            class="form-control"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="aPaterno">Apellido Paterno:</label>
+          <input
+            type="text"
+            id="aPaterno"
+            [(ngModel)]="usuarios.aPaterno"
+            name="aPaterno"
+            class="form-control"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="aMaterno">Apellido Materno:</label>
+          <input
+            type="text"
+            id="aMaterno"
+            [(ngModel)]="usuarios.aMaterno"
+            name="aMaterno"
+            class="form-control"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="sexo">Sexo:</label>
+          <input
+            type="text"
+            id="sexo"
+            [(ngModel)]="usuarios.sexo"
+            name="sexo"
+            class="form-control"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="fNacimiento">Fecha de nacimiento:</label>
+          <input
+            type="date"
+            id="fNacimiento"
+            [(ngModel)]="usuarios.fechaNacimiento"
+            name="fechaNacimiento"
+            class="form-control"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="fCreacion">Fecha de creación:</label>
+          <input
+            type="date"
+            id="fCreacion"
+            [(ngModel)]="usuarios.fechaCreacion"
+            name="fechaCreacion"
+            class="form-control"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="departamento">Rol:</label>
+          <select
+            class="form-control"
+            id="departamento"
+            [(ngModel)]="usuarios.rolesId"
+            name="rolesId"
+            required
+          >
+            <option *ngFor="let rol of roles" [ngValue]="rol">
+              {{ rol.privilegio }}
+            </option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Guardar</button>
+      </form>
+    </div>
+  </div>
+</div>

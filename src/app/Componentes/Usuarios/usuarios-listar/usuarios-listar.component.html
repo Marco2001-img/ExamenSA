@@ -1,0 +1,66 @@
+<div class="container">
+  <div class="card">
+    <div class="card-header">
+      <h2>USUARIOS</h2>
+      <div class="input-group mt-2">
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Buscar por sexo..."
+          [(ngModel)]="sexoBusqueda"
+          required=""
+        />
+        <button class="btn btn-primary" (click)="buscarPorSexo()">Buscar</button>
+        <button class="btn btn-secondary" (click)="listarUsuarios()">Limpiar</button>
+      </div>
+    </div>
+    <div class="card-body">
+      <table class="table">
+        <thead>
+          <tr>
+            <th scope="col">ID_USUARIO</th>
+            <th scope="col">Nombre</th>
+            <th scope="col">Apellido Paterno</th>
+            <th scope="col">Apellido Materno</th>
+            <th scope="col">SEXO</th>
+            <th scope="col">CORREO</th>
+            <th scope="col">FECHA DE NACIMIENTO</th>
+            <th scope="col">FECHA DE CREACION</th>
+            <th scope="col">ROL</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (user of usuarios; track user.idUsurios) {
+          <tr>
+            <td>{{ user.idUsurios }}</td>
+            <td>{{ user.nombre }}</td>
+            <td>{{ user.aPaterno }}</td>
+            <td>{{ user.aMaterno }}</td>
+            <td>{{ user.sexo }}</td>
+            <td>{{ user.correo }}</td>
+            <td>{{ user.fechaNacimiento }}</td>
+             <td>{{ user.fechaCreacion }}</td>
+            <td>{{ user.rolesId.privilegio }}</td>
+            <td>
+              <div class="btn-group" role="group" aria-label="Basic example">
+                <button type="button" class="btn btn-warning" (click)="editarUsuarios(user)">
+                  Editar
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-danger"
+                  (click)="eliminarUsuarios(user.idUsurios)"
+                >
+                  Eliminar
+                </button>
+              </div>
+            </td>
+          </tr>
+          }@empty {
+          <td colspan="2" style="text-align: center">No existen Resgistros</td>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
